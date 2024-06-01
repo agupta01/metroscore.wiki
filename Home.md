@@ -5,7 +5,7 @@ This section of the wiki describes how to use the metroscore python package to a
 ### Prerequisites:
 1. GTFS data for your chosen city
 2. Python 3.11
-3. Metroscore installed as per [README.md](https://www.github.com/agupta01/metroscore/README.md)
+3. Metroscore installed as per [README.md](https://github.com/agupta01/metroscore/blob/main/README.md)
 
 ## Concepts
 Metroscore helps one compute transit health scores as a function of 3 attributes:
