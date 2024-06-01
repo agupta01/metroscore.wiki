@@ -34,6 +34,7 @@ m = Metroscore(name="New York City", C=2.0)
 ```
 - `name`: This specifies the place of the analysis. Used for naming/logging purposes and to fetch road networks.
 - `C`: Scaling factor used in metroscore calculation. See above for explanation.
+
 **Returns**: instance of Metroscore object with configured `m._drive_graph` object.
 
 Next, the transit network is built:
@@ -43,6 +44,7 @@ m = m.build(bus=bus_feed_path, metro=train_feed_path, **kwargs)
 - `bus`: Path to the GTFS feed for buses
 - `metro`: Path to the GTFS feed for metro/rail-based transit
 - `**kwargs`: If the user would like to specify any additional transit modes, they may do so here.
+
 **Returns**: instance of Metroscore object with configured `m._transit_graph object`.
 
 > Why separate building of transit and drive graphs?
@@ -56,6 +58,7 @@ results = m.score(locations=[], time_of_days=[], cutoffs=[], overwrite=False)
 - `time_of_days`: list of times (in seconds after midnight) to use as departure times
 - `cutoffs`: list of times (in seconds) to use as travel times
 - `overwrite`: Boolean used to determine if results should overwrite existing ones. If not, new results will be appended to any existing results.
+
 **Returns**: pandas DataFrame with 4 columns: location, time_of_day, cutoff, and metroscore.
 
 This method returns the actual metroscores. Internally, a version of results which is multi-indexed by location, time_of_day, and cutoff is also saved (this internal version also contains the actual TDTC, TB, and D polygons for each row).
