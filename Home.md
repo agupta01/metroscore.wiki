@@ -79,6 +79,7 @@ sliced_results = m.slice(by="location", agg="mean")
 ```
 - `by`: Supports `"location"`, `"time_of_day"`, `"cutoff"`, or `"all"`.
 - `agg`: Supports "mean", "max", "min", and "median". Aggregation function to use across the other dimensions.
+
 Returns scores, aggregated across all possible values in the `by` column. For example, aggregating across `"time_of_day"` will produce a pandas Series where the index is all available times of day, and the values are the [average/min/max/median] of the values for each time_of_day. This can be a powerful way to understand how metroscore changes due to various spatio-temporal factors. If `by="all"`, then this function will return a single float, which can be interpreted as the city-wide metroscore. 
 
 ## Interventions
